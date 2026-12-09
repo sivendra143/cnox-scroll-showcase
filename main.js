@@ -739,7 +739,8 @@ const labelOffsets = {
 
 function updatePartLabels(opacity) {
   const prog = window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-  const gate = prog > 0.88 || prog < 0.5 ? 0 : 1;
+  const specsTop = document.getElementById('specs').getBoundingClientRect().top;
+  const gate = specsTop < window.innerHeight * 0.95 || prog < 0.5 ? 0 : 1;
   const op = gate * Math.max(0, (opacity - 0.06) / 0.94);
   partLabelsContainer.style.opacity = op.toFixed(3);
   partLabelsContainer.style.visibility = op < 0.02 ? 'hidden' : 'visible';
@@ -768,8 +769,10 @@ function updatePartLabels(opacity) {
     const rawY = (-projVec.y * 0.5 + 0.5) * vh;
 
     const cardWidth = isMobile() ? 160 : 215;
-    const clampedX = Math.max(padX, Math.min(vw - cardWidth - padX, rawX));
-    const clampedY = Math.max(padY, Math.min(vh - 76, rawY));
+    const slot = Object.keys(labelElements).indexOf(key);
+    const rowGap = isMobile() ? 74 : Math.min(96, (vh - padY - 120) / 4);
+    const clampedX = padX;
+    const clampedY = padY + 16 + slot * rowGap;
 
     el.style.opacity = '1';
     el.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${clampedY.toFixed(1)}px, 0)`;
@@ -852,7 +855,10 @@ function animate() {
     smoothed.cameraHeight,
     smoothed.carZ + Math.cos(theta) * r
   );
-  camera.lookAt(isMobile() ? 0 : -0.9, smoothed.lookY + smoothed.carY * 0.6, smoothed.carZ);
+  const sp = window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const mk = Math.min(1, sp / 0.12);
+  const mobileShift = isMobile() ? 1.35 * (1 - mk) - 0.6 * mk : 0;
+  camera.lookAt(isMobile() ? 0 : -0.9, mobileShift + smoothed.lookY + smoothed.carY * 0.6, smoothed.carZ);
 
   // Project 3D part labels
   updatePartLabels(smoothed.labelOpacity);
