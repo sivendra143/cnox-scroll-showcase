@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C-NOX — Carbon Grand Tourer</title>
+  <meta name="description" content="C-NOX Series I: A lightweight carbon-composite grand tourer engineered for extreme aerodynamic clarity and relentless twin-turbocharged performance." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./style.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Preloader -->
+  <div id="preloader" class="preloader" aria-live="polite">
+    <div class="preloader__inner">
+      <div class="preloader__brand">C-NOX</div>
+      <div class="preloader__bar-track">
+        <div id="preloader-bar" class="preloader__bar-fill"></div>
+      </div>
+      <div class="preloader__meta">
+        <span id="preloader-status">INITIALIZING STUDIO</span>
+        <span id="preloader-percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed 3D Studio Viewport -->
+  <div class="viewport" aria-hidden="true">
+    <canvas id="cnox-canvas"></canvas>
+    <div class="viewport__vignette"></div>
+  </div>
+
+  <!-- 3D Projected Part Callout Labels (Visible during Dismantle Stage) -->
+  <div id="part-labels" class="part-labels" aria-hidden="true">
+    <div class="part-label" data-part="body">
+      <span class="part-label__dot"></span>
+      <span class="part-label__line"></span>
+      <div class="part-label__card">
+        <span class="part-label__code">01 / MONOCOQUE</span>
+        <strong class="part-label__title">Body Shell</strong>
+        <span class="part-label__desc">Autoclave carbon-weave panels</span>
+      </div>
+    </div>
+
+    <div class="part-label" data-part="wheels">
+      <span class="part-label__dot"></span>
+      <span class="part-label__line"></span>
+      <div class="part-label__card">
+        <span class="part-label__code">02 / UNSPRUNG MASS</span>
+        <strong class="part-label__title">Forged Wheels</strong>
+        <span class="part-label__desc">Center-lock alloys &amp; ceramic rotors</span>
+      </div>
+    </div>
+
+    <div class="part-label" data-part="glass">
+      <span class="part-label__dot"></span>
+      <span class="part-label__line"></span>
+      <div class="part-label__card">
+        <span class="part-label__code">03 / CANOPY</span>
+        <strong class="part-label__title">Acoustic Glass</strong>
+        <span class="part-label__desc">UV-filtered laminated glazing</span>
+      </div>
+    </div>
+
+    <div class="part-label" data-part="trim">
+      <span class="part-label__dot"></span>
+      <span class="part-label__line"></span>
+      <div class="part-label__card">
+        <span class="part-label__code">04 / AERO &amp; TRIM</span>
+        <strong class="part-label__title">Titanium Trim</strong>
+        <span class="part-label__desc">Active splitters &amp; cockpit weave</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="header">
+    <a href="#hero" class="header__logo">
+      <span class="header__logo-mark"></span>
+      <span>C-NOX</span>
+    </a>
+
+    <nav class="header__nav" aria-label="Primary navigation">
+      <a href="#hero" class="nav-link" data-section="hero">Arrival</a>
+      <a href="#orbit" class="nav-link" data-section="orbit">Sculpture</a>
+      <a href="#anatomy" class="nav-link" data-section="anatomy">Architecture</a>
+      <a href="#specs" class="nav-link" data-section="specs">Specs</a>
+    </nav>
+
+    <div class="header__telemetry">
+      <span class="telemetry-dot"></span>
+      <span id="stage-readout">STAGE 01 // STUDIO</span>
+    </div>
+  </header>
+
+  <!-- Scroll Progress Rail -->
+  <aside class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail__track">
+      <div id="scroll-rail-fill" class="scroll-rail__fill"></div>
+    </div>
+    <span id="scroll-percent" class="scroll-rail__label">00%</span>
+  </aside>
+
+  <!-- Main Scroll Narrative -->
+  <main id="scroll-container">
+    <!-- STAGE 1: HERO (Car drives forward, headlights turn on) -->
+    <section id="hero" class="section section--hero">
+      <div class="section__content hero__content">
+        <div class="eyebrow">SERIES I // CARBON GRAND TOURER</div>
+        <h1 class="hero__title">
+          Born in the<br />
+          <span class="text-accent">Dark.</span>
+        </h1>
+        <p class="hero__lead">
+          C-NOX pairs an autoclave carbon-fiber chassis with twin-turbocharged V8 propulsion. Engineered to slice stagnant air, ignite the horizon, and turn raw downforce into composure.
+        </p>
+
+        <div class="hero__metrics">
+          <div class="metric">
+            <span class="metric__value">720 <small>PS</small></span>
+            <span class="metric__label">Twin-Turbo Output</span>
+          </div>
+          <div class="metric">
+            <span class="metric__value">2.8 <small>s</small></span>
+            <span class="metric__label">0–100 km/h</span>
+          </div>
+          <div class="metric">
+            <span class="metric__value">1,340 <small>kg</small></span>
+            <span class="metric__label">Dry Mass</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-cue" id="scroll-cue">
+        <span class="scroll-cue__text">SCROLL TO DRIVE</span>
+        <span class="scroll-cue__line"></span>
+      </div>
+    </section>
+
+    <!-- STAGE 1B: HEADLIGHT IGNITION / APPROACH BEAT -->
+    <section id="approach" class="section section--beat">
+      <div class="editorial-card editorial-card--left">
+        <span class="card-index">01 // IGNITION</span>
+        <h2>Adaptive Xenon Signature</h2>
+        <p>
+          As the C-NOX surges forward, dual matrix-xenon projectors sweep into full luminance—casting a crisp 420-meter beam without bleeding glare into the night.
+        </p>
+      </div>
+    </section>
+
+    <!-- STAGE 2: CAMERA ORBITS TO SIDE & REAR -->
+    <section id="orbit" class="section section--orbit">
+      <div class="orbit-beats">
+        <div class="editorial-card editorial-card--right" data-beat="side">
+          <span class="card-index">02 // PROFILE</span>
+          <h2>Sculpted Lateral Flow</h2>
+          <p>
+            Every millimeter along the flank accelerates boundary-layer air into twin side intakes, feeding the charge coolers while pinning the forged rear axle at speed.
+          </p>
+        </div>
+
+        <div class="editorial-card editorial-card--left" data-beat="rear">
+          <span class="card-index">03 // REAR QUARTER</span>
+          <h2>Active Venturi Diffuser</h2>
+          <p>
+            A sculpted tail channels underbody pressure through a multi-vane carbon diffuser, generating 390 kg of peak downforce without a drag-heavy fixed wing.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: DISMANTLE & REASSEMBLE -->
+    <section id="anatomy" class="section section--anatomy">
+      <div class="anatomy__sticky">
+        <div class="anatomy__header">
+          <span class="card-index">04 // ARCHITECTURE</span>
+          <h2 id="anatomy-heading">Modular Carbon Dismantle</h2>
+          <p id="anatomy-copy">
+            Four distinct structural assemblies—monocoque body, center-lock wheels, acoustic canopy, and titanium aero trim—engineered for torsional rigidity and effortless serviceability.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: PERFORMANCE & SPECIFICATIONS -->
+    <section id="specs" class="section section--specs">
+      <div class="specs-wrapper">
+        <div class="specs-intro">
+          <div>
+            <span class="card-index">05 // ENGINEERING DATA</span>
+            <h2>Precision in Every Tolerance</h2>
+          </div>
+          <p class="specs-intro__copy">
+            Built around a mid-rear dry-sump V8 and an ultra-low polar moment of inertia, the C-NOX delivers razor-sharp turn-in response and sustained thermal endurance on circuit or canyon passes.
+          </p>
+        </div>
+
+        <div class="specs-grid">
+          <article class="spec-item">
+            <span class="spec-item__label">Powertrain</span>
+            <strong class="spec-item__value">3.9L Twin-Turbo V8</strong>
+            <p class="spec-item__detail">Flat-plane crankshaft, dry-sump lubrication, titanium connecting rods, 8,200 rpm redline.</p>
+          </article>
+
+          <article class="spec-item">
+            <span class="spec-item__label">Peak Output</span>
+            <strong class="spec-item__value">720 PS @ 8,000 rpm</strong>
+            <p class="spec-item__detail">770 Nm of torque available from 3,000 rpm via twin-scroll ceramic ball-bearing turbos.</p>
+          </article>
+
+          <article class="spec-item">
+            <span class="spec-item__label">Acceleration</span>
+            <strong class="spec-item__value">2.8 s (0–100 km/h)</strong>
+            <p class="spec-item__detail">0–200 km/h in 7.6 seconds through a seamless 7-speed dual-clutch transaxle.</p>
+          </article>
+
+          <article class="spec-item">
+            <span class="spec-item__label">Top Velocity</span>
+            <strong class="spec-item__value">342 km/h</strong>
+            <p class="spec-item__detail">Electronically stabilized active rear aero balances high-speed stability with minimal drag.</p>
+          </article>
+
+          <article class="spec-item">
+            <span class="spec-item__label">Chassis &amp; Weight</span>
+            <strong class="spec-item__value">1,340 kg Dry</strong>
+            <p class="spec-item__detail">Hybrid carbon-aluminum spaceframe with 41.5% front / 58.5% rear static weight distribution.</p>
+          </article>
+
+          <article class="spec-item">
+            <span class="spec-item__label">Braking System</span>
+            <strong class="spec-item__value">398 mm Carbon-Ceramic</strong>
+            <p class="spec-item__detail">6-piston monoblock front calipers; 100–0 km/h stopping distance in 29.4 meters.</p>
+          </article>
+
+          <article class="spec-item">
+            <span class="spec-item__label">Aerodynamics</span>
+            <strong class="spec-item__value">390 kg @ 250 km/h</strong>
+            <p class="spec-item__detail">Underbody vortex generators and active front flaps adjust pitch in under 40 milliseconds.</p>
+          </article>
+
+          <article class="spec-item">
+            <span class="spec-item__label">Dimensions</span>
+            <strong class="spec-item__value">4,611 × 1,979 × 1,206 mm</strong>
+            <p class="spec-item__detail">2,650 mm wheelbase riding on 20-inch forged alloys wrapped in Michelin Pilot Sport Cup 2 R.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="footer" class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand-col">
+        <div class="footer__logo">
+          <span class="header__logo-mark"></span>
+          <span>C-NOX AUTOMOTIVE</span>
+        </div>
+        <p class="footer__tagline">
+          Hand-assembled carbon grand tourers crafted in limited annual series for drivers who demand mechanical honesty.
+        </p>
+      </div>
+
+      <div class="footer__links-col">
+        <div class="footer__group">
+          <span class="footer__heading">Chapters</span>
+          <a href="#hero">01. Studio Arrival</a>
+          <a href="#orbit">02. Lateral &amp; Rear Orbit</a>
+          <a href="#anatomy">03. Dismantle &amp; Reassembly</a>
+          <a href="#specs">04. Technical Specs</a>
+        </div>
+
+        <div class="footer__group">
+          <span class="footer__heading">Atelier</span>
+          <span>Modena Design Studio</span>
+          <span>Nürburgring Test Facility</span>
+          <span>Private Commissioning</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>&copy; 2026 C-NOX Automotive. Series I Concept Showcase.</span>
+      <a href="#hero" class="footer__top-btn">Back to Top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
