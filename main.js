@@ -738,7 +738,9 @@ const labelOffsets = {
 };
 
 function updatePartLabels(opacity) {
-  const op = Math.max(0, (opacity - 0.06) / 0.94);
+  const prog = window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const gate = prog > 0.88 || prog < 0.5 ? 0 : 1;
+  const op = gate * Math.max(0, (opacity - 0.06) / 0.94);
   partLabelsContainer.style.opacity = op.toFixed(3);
   partLabelsContainer.style.visibility = op < 0.02 ? 'hidden' : 'visible';
   if (op < 0.02) return;
